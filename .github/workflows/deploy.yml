@@ -1,10 +1,20 @@
 name: Release on PR Merge
 
-on: deployment
+on: 
+  deployment:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'production'
+        type: choice
+        options:
+          - production
 
 jobs:
   release-and-bump-version:
-    if: github.event.deployment.environment == 'production'
+    if: github.event.deployment.environment == 'production' || inputs.environment == 'production'
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
